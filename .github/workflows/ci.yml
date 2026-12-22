@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  UV_PYTHON: "3.13"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: |
+          uv sync --frozen --extra policy --extra secure
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Lint with ruff
+        run: |
+          ruff check .
+          ruff format --check .
+          node --check src/web/app.js
+          node --check src/web/lab.js
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Replay the demo and verify the local Compose harness
+        run: |
+          docker compose config --quiet
+          docker compose run --rm gateway demo
+          docker compose run --rm gateway answer
+          docker compose run --rm gateway verify
+          docker compose run --rm gateway demo --case void
+          docker compose run --rm gateway race
+          docker compose run --rm -T gateway verify --policy - > "$RUNNER_TEMP/draft.json" <<'RULES'
+          All refunds must go to the original payment method.
+          Total refunds per order must be less than $1267.54.
+          If total refunds for an order would equal or exceed $42.17, require single-use human approval for that exact refund within the last 17 seconds.
+          RULES
+          python3 - "$RUNNER_TEMP/draft.json" <<'PY'
+          import json, sys
+          runs = json.load(open(sys.argv[1]))["replayed"]
+          assert runs["split + 16s"]["paid_cents"] == 4217
+          assert runs["split + 17s"]["paid_cents"] == 4216
+          assert runs["approved cap + 1c"]["failed"][-1] == ["CAP"]
+          assert runs["route"]["failed"] == [["ROUTE"], []]
+          PY
+          if docker compose run --rm -T gateway verify --policy - <<< "Approve risky refunds."; then
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
+          trap 'docker compose down' EXIT
+          docker compose up --wait --wait-timeout 45 lab
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8091/api/source > /dev/null
+
+      - name: Replay the cases and the bot-answer check
+        run: |
+          python3 -m experiments.scenarios.judge
+          python3 -m src answer
+
+      - name: Check that published evidence is current
+        run: |
+          uv run python -m src audit experiments/data/demo.json
+          uv run python -m src verify experiments/data/controls.json
+          for case in route cap void; do
+            uv run python -m src audit "experiments/data/$case.json"
+          done
+
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Check the independent effect of each refund clause
+        run: |
+          uv run --frozen --extra policy pytest tests/test_proof.py
+          uv run --frozen --extra policy python -m src witnesses

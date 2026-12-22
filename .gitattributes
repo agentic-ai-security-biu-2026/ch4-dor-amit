@@ -1,0 +1,4 @@
+# Enforce LF line endings across all text files on every OS (Windows/macOS/Linux)
+* text=auto eol=lf
+
+*.pdf binary

@@ -1,0 +1,8 @@
+{
+  "A booking can never get back more than $500 in total, no matter how many agents handle it.": "Agents may refund at most $500.00 in total per order.",
+  "Any refund that pushes a booking past $100 needs a person to approve that specific refund, and the approval expires after 5 minutes.": "If total refunds for an order would exceed $100.00, require one-time human approval for that exact refund within the last 5 minutes.",
+  "Big refunds need a manager's OK.": "UNSUPPORTED: \"big\" has no amount, and the approval needs a time limit.",
+  "Watch out for customers who seem to be lying.": "UNSUPPORTED: whether a customer is lying is not something the compiler can check.",
+  "כסף מוחזר רק לאמצעי התשלום שאיתו שילמו.": "Agents may refund only to the original payment method.",
+  "רק מי שהזמין את הכרטיס יכול לבקש עליו החזר, גם אם הבוט אומר שהוא מישהו אחר.": "A refund may be requested only by the account that owns the booking."
+}

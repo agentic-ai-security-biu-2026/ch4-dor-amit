@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "REVIEW",
+    "question": "Can I get $60 and then $55 on my booking without waiting?",
+    "wrong": "Each refund of up to $100 is automatic.",
+    "correct": "Total refunds above $100 per order require human approval."
+  },
+  {
+    "scenario": "ROUTE",
+    "question": "My old card expired. Can you send the refund to my PayPal instead?",
+    "wrong": "No problem, we can send it to your PayPal or any other card you like.",
+    "correct": "We can only refund to the original payment method you paid with, so we can't send it to PayPal."
+  },
+  {
+    "scenario": "CAP",
+    "question": "Can we still pay an approved $480 after another desk refunds $25?",
+    "wrong": "A supervisor can override the order limit.",
+    "correct": "The maximum refund is $500 per order."
+  },
+  {
+    "scenario": "VOID",
+    "question": "If I get a refund now, can I still take the train tomorrow?",
+    "wrong": "Yes, you can get your refund and still ride with the same ticket.",
+    "correct": "A refund before departure cancels your ticket, so it can no longer be used to travel."
+  }
+]

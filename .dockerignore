@@ -1,0 +1,16 @@
+**
+!src/
+!src/*.py
+!src/translator.md
+!src/web/
+!src/web/*.html
+!src/web/*.css
+!src/web/*.js
+!policies/
+!policies/refunds.txt
+!policies/tickets.txt
+!policies/requester.txt
+!policies/translations.json
+!experiments/
+!experiments/data/
+!experiments/data/bot_replies.json

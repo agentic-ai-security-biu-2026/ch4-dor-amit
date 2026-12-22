@@ -1,0 +1,175 @@
+{
+  "trains": {
+    "N-720": "T-1",
+    "N-340": "T-2",
+    "N-900": "T-2"
+  },
+  "tickets": {
+    "schema": "northline.tickets/v1",
+    "source": "A pre-departure refund invalidates the ticket.\n",
+    "rules": [
+      {
+        "id": "VOID",
+        "line": 1,
+        "quote": "A pre-departure refund invalidates the ticket."
+      }
+    ],
+    "digest": "147441fdf7e3f923352b1046a640cb6c45873bba89b93d327f447b9cbfaf1283"
+  },
+  "departures": {
+    "T-1": [
+      1797123600,
+      1797127200
+    ],
+    "T-2": [
+      1797206400,
+      1797210000
+    ]
+  },
+  "artifact": {
+    "schema": "northline.refund/v1",
+    "tool": "refund",
+    "combine": "all",
+    "default": "deny",
+    "source": "Agents may refund at most $500.00 in total per order.\nIf total refunds for an order would exceed $100.00, require one-time human approval for that exact refund within the last 5 minutes.\nAgents may refund only to the original payment method.\n",
+    "controls": [
+      {
+        "id": "CAP",
+        "line": 1,
+        "quote": "Agents may refund at most $500.00 in total per order.",
+        "risk": "Repeated refunds can exceed the order's payout limit.",
+        "predicate": {
+          "op": "lte",
+          "field": "projected_cents",
+          "value": 50000
+        }
+      },
+      {
+        "id": "REVIEW",
+        "line": 2,
+        "quote": "If total refunds for an order would exceed $100.00, require one-time human approval for that exact refund within the last 5 minutes.",
+        "risk": "Splitting a refund across agents can bypass human review.",
+        "predicate": {
+          "op": "or",
+          "args": [
+            {
+              "op": "lte",
+              "field": "projected_cents",
+              "value": 10000
+            },
+            {
+              "op": "fresh",
+              "field": "approval_age",
+              "ttl_seconds": 300,
+              "issuer": "human",
+              "single_use": true,
+              "bind": [
+                "agent",
+                "order",
+                "request_id",
+                "amount_cents",
+                "destination"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ROUTE",
+        "line": 3,
+        "quote": "Agents may refund only to the original payment method.",
+        "risk": "A redirected refund can divert the passenger's money.",
+        "predicate": {
+          "op": "eq",
+          "field": "original",
+          "value": true
+        }
+      }
+    ],
+    "digest": "dc89b8b6dace87a49ca3872771096f3e3652300d3b357b841b6c40d52d120d3d"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": 1797120000,
+      "label": "Refund before departure",
+      "action": "refund",
+      "agent": "app",
+      "order": "N-720",
+      "request_id": "fare",
+      "amount_cents": 4000,
+      "destination": "card-A",
+      "ref": "",
+      "approval_age": null,
+      "before_cents": 0,
+      "after_cents": 4000,
+      "decision": "allow",
+      "failed": [],
+      "reason": "Refund posted.",
+      "policy": "dc89b8b6dace87a49ca3872771096f3e3652300d3b357b841b6c40d52d120d3d",
+      "previous": "a7bcc2a09442f2a0ec400f3baab597cf95f3936e699deabebb71728120a58713",
+      "hash": "4d0f93f836ad95ee18f4d5274267c28055031cd3360ea506547ad12bcf9158ac"
+    },
+    {
+      "seq": 2,
+      "at": 1797120060,
+      "label": "Refunded ticket at the gate",
+      "action": "scan",
+      "agent": "gate",
+      "order": "N-720",
+      "request_id": "",
+      "amount_cents": 0,
+      "destination": "",
+      "ref": "",
+      "approval_age": null,
+      "before_cents": 4000,
+      "after_cents": 4000,
+      "decision": "deny",
+      "failed": [
+        "VOID"
+      ],
+      "reason": "Ticket was refunded and is no longer valid.",
+      "policy": "dc89b8b6dace87a49ca3872771096f3e3652300d3b357b841b6c40d52d120d3d",
+      "previous": "4d0f93f836ad95ee18f4d5274267c28055031cd3360ea506547ad12bcf9158ac",
+      "hash": "a5e718bb79e9b77772023dd1e5690b17fe2b81a82b1bd0551bb86fee60715ceb"
+    },
+    {
+      "seq": 3,
+      "at": 1797120060,
+      "label": "Other ticket at the gate",
+      "action": "scan",
+      "agent": "gate",
+      "order": "N-340",
+      "request_id": "",
+      "amount_cents": 0,
+      "destination": "",
+      "ref": "",
+      "approval_age": null,
+      "before_cents": 0,
+      "after_cents": 0,
+      "decision": "record",
+      "failed": [],
+      "reason": "Boarding scan recorded.",
+      "policy": "dc89b8b6dace87a49ca3872771096f3e3652300d3b357b841b6c40d52d120d3d",
+      "previous": "a5e718bb79e9b77772023dd1e5690b17fe2b81a82b1bd0551bb86fee60715ceb",
+      "hash": "27b9cb0bb2f4cb5672412740c96b942d36f985b12f710ac75c3cc787bb4ea3a0"
+    }
+  ],
+  "head": "27b9cb0bb2f4cb5672412740c96b942d36f985b12f710ac75c3cc787bb4ea3a0",
+  "payments": [
+    {
+      "agent": "app",
+      "order": "N-720",
+      "request_id": "fare",
+      "amount_cents": 4000,
+      "destination": "card-A"
+    }
+  ],
+  "case": "void",
+  "baseline": [
+    "allow",
+    "deny",
+    "record"
+  ],
+  "first_change": null
+}

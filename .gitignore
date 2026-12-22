@@ -1,0 +1,46 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Keep presentations and video exports in separate storage
+/demo/
+/Switchyard-Film/
+*.pptx
+*.mp4
+*.mov
+*.m4a
+
+# Large raw experiment outputs (keep small sample results.csv tracked)
+experiments/data/*.parquet
+experiments/data/*.jsonl
+experiments/data/*.bin
+experiments/data/*.tar.gz
+experiments/data/*.zip
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local refund ledgers and operator exports
+*.sqlite*
+*.db
+*.db-*
+clause-evidence*.json
+receipts*.jsonl
+
+# Generated synthetic simulation reports and traces
+/runs/
