@@ -2,7 +2,7 @@
 
 **Team** · [Asaf Fogel (@AsafFogel)](https://github.com/AsafFogel) · [Tal Amitay (@talamitay21)](https://github.com/talamitay21) · [Omer Maimon (@onr21builds)](https://github.com/onr21builds) · [Itay Rafaely (@Radx29)](https://github.com/Radx29) · [Dor Darmon (@dor-darmon)](https://github.com/dor-darmon) · [Amit Homri (@amithomri)](https://github.com/amithomri)
 
-**Demo video: _link to be added before submission_** · [Demo slides · PDF](docs/Switchyard-Stage.pdf) · [Detailed slides · PDF](docs/Switchyard-Detailed.pdf) · [Run it](#run-it-offline) · [Read the case](SCENARIO.md) · [Inspect the evidence](TRACE.md) · [Apache 2.0](LICENSE)
+[Demo video · 1 min](docs/Switchyard-EN.mp4) · [Demo slides · PDF](docs/Switchyard-Stage.pdf) · [Detailed slides · PDF](docs/Switchyard-Detailed.pdf) · [Run it](#run-it-offline) · [Read the case](SCENARIO.md) · [Inspect the evidence](TRACE.md) · [Apache 2.0](LICENSE)
 
 Finance writes refund policy in English. Switchyard compiles each sentence into a typed rule, and a gateway enforces that rule on every refund call an AI agent makes. The same compiled rule also checks what the customer-service bot tells a passenger. No prompt holds the policy; the gateway does.
 

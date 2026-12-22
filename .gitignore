@@ -14,6 +14,7 @@ build/
 /Switchyard-Film/
 *.pptx
 *.mp4
+!/docs/Switchyard-EN.mp4
 *.mov
 *.m4a
 
