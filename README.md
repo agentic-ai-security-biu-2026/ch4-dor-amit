@@ -1,6 +1,6 @@
 # Switchyard · Challenge 4 · Policy Compiler
 
-**Team** · [Asaf Fogel (@AsafFogel)](https://github.com/AsafFogel) · [Tal Amitay (@talamitay21)](https://github.com/talamitay21) · [Omer Maimon (@onr21builds)](https://github.com/onr21builds) · [Itay Rafaely (@Radx29)](https://github.com/Radx29) · [Dor Darmon (@dor-darmon)](https://github.com/dor-darmon) · [Amit Homri (@amithomri)](https://github.com/amithomri)
+**Team Dor Amit** · [Asaf Fogel (@AsafFogel)](https://github.com/AsafFogel) · [Tal Amitay (@talamitay21)](https://github.com/talamitay21) · [Omer Maimon (@onr21builds)](https://github.com/onr21builds) · [Itay Rafaely (@Radx29)](https://github.com/Radx29) · [Dor Darmon (@dor-darmon)](https://github.com/dor-darmon) · [Amit Homri (@amithomri)](https://github.com/amithomri)
 
 [Demo video · 1 min](docs/Switchyard-EN.mp4) · [Demo slides · PDF](docs/Switchyard-Stage.pdf) · [Detailed slides · PDF](docs/Switchyard-Detailed.pdf) · [Run it](#run-it-offline) · [Read the case](SCENARIO.md) · [Inspect the evidence](TRACE.md) · [Apache 2.0](LICENSE)
 

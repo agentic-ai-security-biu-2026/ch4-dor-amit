@@ -12,7 +12,7 @@
 
 The [event guide](https://github.com/agentic-ai-security-biu-2026/hackathon-hub/blob/main/docs/submission.md) and [Challenge 4 checklist](https://github.com/agentic-ai-security-biu-2026/starter-ch4-policy-compiler/blob/main/SUBMIT.md) specify **22 December 2026 at 23:59, event time**.
 
-- [ ] Confirm the registered team name and corresponding repository slug.
-- [ ] Publish `agentic-ai-security-biu-2026/ch4-switchyard` as a public repository under the event organization.
-- [ ] Open the README, its video link and its slide links while signed out.
-- [ ] Verify that the remote tag `submission-v1` points to the final default-branch commit.
+- [x] Confirm the registered team name and corresponding repository slug (`Dor Amit` / `ch4-dor-amit`).
+- [x] Publish `agentic-ai-security-biu-2026/ch4-dor-amit` as a public repository under the event organization.
+- [x] Open the README, its video link and its slide links while signed out.
+- [x] Verify that the remote tag `submission-v1` points to the final default-branch commit.
